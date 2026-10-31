@@ -1,0 +1,47 @@
+curl -fsSL "https://github.com/EasyTier/EasyTier/blob/main/script/install.sh?raw=true" | sudo bash -s install
+
+Then stop the current service:
+bash
+
+sudo systemctl stop easytier@.service
+sudo systemctl disable easytier@.service
+
+Remove it:
+bash
+
+sudo systemctl remove easytier@.service
+sudo rm -f /etc/systemd/system/easytier@.service
+
+Download your respective service file from https://tinyurl.com/vk3daf49.
+
+Then copy it to your systemd folder (replace with your filename):
+bash
+
+sudo cp duane-dunston-easytier.service /etc/systemd/system/easytier.service
+
+Reload systemd
+Let systemd know a new file exists. Also, if you edit a file in the /etc/systemd/system folder, always run the command below.
+bash
+
+sudo systemctl daemon-reload
+
+Enable the service:
+bash
+
+sudo systemctl enable easytier.service
+
+Then start it:
+bash
+
+sudo systemctl start easytier.service
+
+Check that it is running:
+bash
+
+sudo systemctl status easytier.service
+
+You should see three peers:
+bash
+
+sudo easytier-cli peer
+
