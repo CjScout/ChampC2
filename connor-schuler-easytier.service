@@ -1,0 +1,15 @@
+[Unit]
+Description=EasyTier Service
+Wants=network.target
+After=network.target network.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/easytier
+ExecStart=/opt/easytier/easytier-core -i 192.168.77.60 --network-name ws-22 --network-secret 64ad33ad642c3675a848b0ed3d7cda48 -p tcp://108.181.196.156:20220
+Restart=always
+RestartSec=1s
+
+[Install]
+WantedBy=multi-user.target
