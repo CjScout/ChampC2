@@ -1,0 +1,3 @@
+Get-ItemPropertyValue HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System TypeOfAdminApprovalMode   # expect 2
+Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System TypeOfAdminApprovalMode 1
+Restart-Computer
