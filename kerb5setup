@@ -15,3 +15,6 @@ cat > /tmp/krb5.conf <<'EOF'
     .ws08.local = WS08.LOCAL
     ws08.local = WS08.LOCAL
 EOF
+
+
+xfreerdp /v:192.168.77.100 /u:<user> /p:<pass> /cert:ignore
