@@ -1,0 +1,17 @@
+cat > /tmp/krb5.conf <<'EOF'
+[libdefaults]
+    default_realm = WS08.LOCAL
+    dns_lookup_kdc = false
+    dns_lookup_realm = false
+    rdns = false
+    ticket_lifetime = 24h
+    forwardable = true
+[realms]
+    WS08.LOCAL = {
+        kdc = 192.168.77.53
+        admin_server = 192.168.77.53
+    }
+[domain_realm]
+    .ws08.local = WS08.LOCAL
+    ws08.local = WS08.LOCAL
+EOF
